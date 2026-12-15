@@ -1,10 +1,25 @@
 import type { Metadata, Viewport } from 'next'
 import './globals.css'
+import { SITE_URL } from '@/lib/site'
+
+const TITLE = 'Kestrel Contributors'
+const DESCRIPTION =
+  'Curated open-source tickets, scored evidence and verifiable credentials for learners and staff.'
 
 export const metadata: Metadata = {
-  title: 'Kestrel Contributors',
-  description:
-    'Curated open-source tickets, scored evidence and verifiable credentials for learners and staff.',
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    url: '/',
+    siteName: TITLE,
+    title: TITLE,
+    description: DESCRIPTION,
+    images: ['/kestrel-logo.png'],
+  },
+  twitter: { card: 'summary', title: TITLE, description: DESCRIPTION, images: ['/kestrel-logo.png'] },
 }
 
 export const viewport: Viewport = {
